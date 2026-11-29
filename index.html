@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistemas de Información · Realidad Aumentada</title>
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+<style>
+:root{--bg:#f2f4f8;--fg:#18222e;--ac:#1a73e8}
+@media (prefers-color-scheme:dark){:root{--bg:#14181e;--fg:#e8edf3}}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif}
+header{padding:14px 16px 6px}h1{margin:0;font-size:1.5rem}
+.sw{margin-top:8px;display:inline-flex;border:1px solid #8886;border-radius:999px;overflow:hidden}
+.sw button{border:0;padding:7px 14px;background:transparent;color:var(--fg);font-size:.9rem;cursor:pointer}
+.sw button.on{background:var(--ac);color:#fff}
+model-viewer{flex:1;width:100%;min-height:0;--poster-color:transparent}
+#ar{position:absolute;right:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));background:var(--ac);color:#fff;border:0;border-radius:999px;padding:12px 18px;font-size:1rem;box-shadow:0 2px 8px #0004}
+p{margin:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));font-size:.85rem;opacity:.8}
+</style></head><body>
+<header><h1>Sistemas de Información</h1>
+<div class="sw"><button id="t1" class="on">Con entorno</button><button id="t2">Solo estructura</button></div></header>
+<model-viewer id="mv" src="modelo.glb" alt="Maqueta 3D del edificio"
+  camera-controls touch-action="pan-y" auto-rotate auto-rotate-delay="3000"
+  shadow-intensity="1" exposure="1.1" environment-image="neutral"
+  ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor">
+  <button slot="ar-button" id="ar">Ver en tu espacio (AR)</button>
+</model-viewer>
+<p>Maqueta a escala 1:400. Gira con un dedo y acerca con dos. Pulsa el botón azul, apunta al piso o a una mesa y pellizca para cambiar el tamaño.</p>
+<script>
+const mv=document.getElementById('mv'),t1=document.getElementById('t1'),t2=document.getElementById('t2');
+function set(src,a,b){mv.src=src;a.classList.add('on');b.classList.remove('on');}
+t1.onclick=()=>set('modelo.glb',t1,t2);
+t2.onclick=()=>set('estructura.glb',t2,t1);
+</script></body></html>
